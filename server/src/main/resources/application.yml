@@ -1,0 +1,14 @@
+grpc:
+  server:
+    port: 9090
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/chat_app
+    username: postgres
+    password: puneet
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
