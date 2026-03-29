@@ -1,5 +1,9 @@
 # 💬 Real-Time Chat Application (gRPC + Spring Boot + Kotlin)
 
+## 🎥 Demo Preview(Short Video)
+
+https://drive.google.com/file/d/1cA9V2fGYBFON_6YjLf3hGgczHbjNw9UH/view?usp=sharing
+
 ## 🚀 Overview
 
 This project is a **real-time terminal-based chat application** built using:
