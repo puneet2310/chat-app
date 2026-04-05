@@ -13,8 +13,10 @@ class ChatServiceImpl(private val repo: ChatRepository) : ChatServiceGrpc.ChatSe
 
     private val activeUsers = ConcurrentHashMap<String, StreamObserver<ChatMessage>>()
 
-    override fun chatStream(responseObserver: StreamObserver<ChatMessage>): StreamObserver<ChatMessage> {
-        return object : StreamObserver<ChatMessage> {
+    override fun chatStream(responseObserver: StreamObserver<ChatMessage>): StreamObserver<ChatMessage> {           // this responseObserver is exactly what is passed by the client, and it is used by the server to send the messages on the client side
+
+        return object : StreamObserver<ChatMessage> {           // server returns this StreamObserver object to the client that is used to call the overided functions to execute on the server side.
+            // this object will become the requestObserver on the client side.
             private var currentUser: String? = null
 
             override fun onNext(msg: ChatMessage) {
@@ -57,3 +59,8 @@ class ChatServiceImpl(private val repo: ChatRepository) : ChatServiceGrpc.ChatSe
         }
     }
 }
+
+
+
+/*Server sits in the middle, every client has its own StreamObserver pipeline to the server,
+and the server uses the activeUsers map as a routing table to forward messages — exactly like a Star Topology network! 🌟*/
